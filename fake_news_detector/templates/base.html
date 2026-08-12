@@ -12,13 +12,13 @@
 
     <title>
         {% block title %}
-         Fake News Detector
+        Fake News Detector
         {% endblock %}
     </title>
 
     <meta
         name="description"
-        content="Ai-Powered Fake News Detection web app using Machine Learning, TF-IDF and Scikit-learn."
+        content="AI-Powered Fake News Detection web app using Machine Learning, TF-IDF and Scikit-learn."
     >
 
     <!-- Bootstrap -->
@@ -64,13 +64,13 @@
         <!-- BRAND -->
         <a
             class="navbar-brand d-flex align-items-center fw-bold"
-            href="{{ url_for('home') }}"
+            href="{{ url_for('index') }}"
         >
             <span class="navbar-brand-logo">
                 <i class="bi bi-shield-check text-white"></i>
             </span>
 
-            Fake_News_Detector
+            Fake News Detector
 
             <span class="d-none d-sm-inline ms-1 text-secondary-custom fw-normal">
                 AI
@@ -105,7 +105,7 @@
                 <li class="nav-item">
                     <a
                         class="nav-link nav-link-custom {{ 'active' if page == 'home' else '' }}"
-                        href="{{ url_for('home') }}"
+                        href="{{ url_for('index') }}"
                     >
                         Home
                     </a>
@@ -152,6 +152,17 @@
                         href="{{ url_for('contact') }}"
                     >
                         Contact
+                    </a>
+                </li>
+
+
+                <!-- API DOCS -->
+                <li class="nav-item">
+                    <a
+                        class="nav-link nav-link-custom {{ 'active' if page == 'api-docs' else '' }}"
+                        href="{{ url_for('api_docs') }}"
+                    >
+                        API Docs
                     </a>
                 </li>
 
@@ -210,6 +221,17 @@
                         <i class="bi bi-shield-check text-white"></i>
                     </span>
 
+                    <span class="ms-2">
+                        Fake News Detector
+                    </span>
+
+                </h5>
+
+                <p class="text-secondary-custom small mt-3">
+                    AI-powered fake news detection using
+                    Machine Learning and Natural Language Processing.
+                </p>
+
             </div>
 
 
@@ -222,7 +244,7 @@
 
                     <li class="mb-2">
                         <a
-                            href="{{ url_for('home') }}"
+                            href="{{ url_for('index') }}"
                             class="text-secondary-custom"
                         >
                             Home
@@ -297,12 +319,12 @@
 
                     <li class="mb-2">
                         <a
-                            href="https://github.com/Atuljain7717"
+                            href="https://github.com/atuljain7717/Fake_news_detector"
                             target="_blank"
                             rel="noopener noreferrer"
                             class="text-secondary-custom"
                         >
-                            GitHub Repo
+                            GitHub Repository
                         </a>
                     </li>
 
@@ -317,7 +339,7 @@
                 <h6>Connect With Us</h6>
 
                 <a
-                    href="https://github.com/Atuljain7717"
+                    href="https://github.com/atuljain7717/Fake_news_detector"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="social-icon"
