@@ -42,14 +42,12 @@ app = Flask(
     static_folder=os.path.join(BASE_DIR, "static"),
 )
 
-
 app.config["SECRET_KEY"] = os.environ.get(
     "SECRET_KEY",
     secrets.token_hex(32),
 )
 
 app.config["MAX_CONTENT_LENGTH"] = 1 * 1024 * 1024
-
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 
@@ -72,7 +70,6 @@ try:
     os.makedirs(LOG_DIR, exist_ok=True)
 except Exception:
     pass
-
 
 log_file = os.path.join(LOG_DIR, "app.log")
 
@@ -97,7 +94,6 @@ except Exception:
     # Some serverless environments may not allow file logging.
     pass
 
-
 app.logger.setLevel(logging.INFO)
 
 
@@ -114,7 +110,6 @@ SAMPLE_FAKE = (
     "now before the government shuts this down for good. Share this with "
     "everyone you love before it's too late!"
 )
-
 
 SAMPLE_REAL = (
     "The city council voted on Tuesday to approve a new budget allocation "
@@ -197,11 +192,13 @@ def inject_globals():
 
     try:
         model_ready = detector.is_ready()
+
     except Exception as error:
         app.logger.exception(
             "Detector readiness check failed: %s",
             error,
         )
+
         model_ready = False
 
     return {
@@ -215,7 +212,7 @@ def inject_globals():
 # ============================================================
 
 @app.route("/")
-def home():
+def index():
     return render_template(
         "index.html",
         page="home",
@@ -309,7 +306,10 @@ def contact():
         return render_template(
             "contact.html",
             page="contact",
-            error="Invalid or expired security token. Please refresh the page and try again.",
+            error=(
+                "Invalid or expired security token. "
+                "Please refresh the page and try again."
+            ),
         ), 403
 
     # --------------------------------------------------------
