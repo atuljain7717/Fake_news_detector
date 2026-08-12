@@ -1,0 +1,59 @@
+{
+  "best_model": "PassiveAggressiveClassifier",
+  "trained_at": "2026-06-27 10:07:43",
+  "training_rows": 1000,
+  "results": [
+    {
+      "model": "PassiveAggressiveClassifier",
+      "accuracy": 100.0,
+      "precision": 100.0,
+      "recall": 100.0,
+      "f1": 100.0,
+      "confusion_matrix": [
+        [
+          100,
+          0
+        ],
+        [
+          0,
+          100
+        ]
+      ]
+    },
+    {
+      "model": "LogisticRegression",
+      "accuracy": 100.0,
+      "precision": 100.0,
+      "recall": 100.0,
+      "f1": 100.0,
+      "confusion_matrix": [
+        [
+          100,
+          0
+        ],
+        [
+          0,
+          100
+        ]
+      ]
+    },
+    {
+      "model": "MultinomialNB",
+      "accuracy": 100.0,
+      "precision": 100.0,
+      "recall": 100.0,
+      "f1": 100.0,
+      "confusion_matrix": [
+        [
+          100,
+          0
+        ],
+        [
+          0,
+          100
+        ]
+      ]
+    }
+  ],
+  "training_seconds": 0.82
+}

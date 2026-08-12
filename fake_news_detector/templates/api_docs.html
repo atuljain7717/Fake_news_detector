@@ -1,0 +1,168 @@
+
+{% extends "base.html" %}
+
+{% block title %}REST API Documentation — TruthLens AI{% endblock %}
+
+{% block content %}
+
+<section class="container" style="padding-top: 120px;">
+
+    <!-- ================= HEADER ================= -->
+    <div class="text-center mb-5">
+
+        <h1 class="hero-title" style="font-size: 2.5rem;">
+            REST API Documentation
+        </h1>
+
+        <p class="text-secondary-custom">
+            Integrate fake news detection into your own applications.
+        </p>
+
+    </div>
+
+
+    <!-- ================= POST PREDICT ================= -->
+    <div class="glass p-4 mb-4">
+
+        <h5>
+            <i class="bi bi-send-fill me-2"></i>
+            POST /api/predict
+        </h5>
+
+        <p class="text-secondary-custom small">
+            Analyzes a news article and returns a prediction with
+            confidence and explanation data.
+        </p>
+
+
+        <!-- REQUEST HEADERS -->
+        <h6 class="mt-4">
+            Request Headers
+        </h6>
+
+        <pre
+            class="p-3 rounded small"
+            style="background: rgba(0,0,0,0.25); overflow-x: auto;"
+        >Content-Type: application/json</pre>
+
+
+        <!-- REQUEST BODY -->
+        <h6 class="mt-4">
+            Request Body
+        </h6>
+
+        <pre
+            class="p-3 rounded small"
+            style="background: rgba(0,0,0,0.25); overflow-x: auto;"
+        >{
+  "text": "Full news article text here (min 30 characters)..."
+}</pre>
+
+
+        <!-- CURL -->
+        <h6 class="mt-4">
+            Example cURL
+        </h6>
+
+        <pre
+            class="p-3 rounded small"
+            style="background: rgba(0,0,0,0.25); overflow-x: auto;"
+        >curl -X POST "/api/predict" \
+  -H "Content-Type: application/json" \
+  -d '{"text": "Your news article text goes here..."}'</pre>
+
+
+        <!-- SUCCESS RESPONSE -->
+        <h6 class="mt-4">
+            Successful Response (200)
+        </h6>
+
+        <pre
+            class="p-3 rounded small"
+            style="background: rgba(0,0,0,0.25); overflow-x: auto;"
+        >{
+  "success": true,
+  "data": {
+    "label": "FAKE",
+    "confidence": 92.4,
+    "low_confidence": false,
+    "prediction_time_ms": 4.21,
+    "suspicious_words": [
+      "shocking",
+      "banned",
+      "secret"
+    ],
+    "keywords": [
+      "government",
+      "officials",
+      "report"
+    ],
+    "word_count": 187,
+    "model_name": "PassiveAggressiveClassifier"
+  }
+}</pre>
+
+
+        <!-- ERROR RESPONSE -->
+        <h6 class="mt-4">
+            Error Response (400 / 503)
+        </h6>
+
+        <pre
+            class="p-3 rounded small"
+            style="background: rgba(0,0,0,0.25); overflow-x: auto;"
+        >{
+  "success": false,
+  "error": "Article text must be at least 30 characters long."
+}</pre>
+
+    </div>
+
+
+    <!-- ================= SAMPLE API ================= -->
+    <div class="glass p-4 mb-4">
+
+        <h5>
+            <i class="bi bi-collection-fill me-2"></i>
+            GET /api/sample/&lt;kind&gt;
+        </h5>
+
+        <p class="text-secondary-custom small mb-0">
+
+            <code>kind</code> must be
+            <code>fake</code> or
+            <code>real</code>.
+
+            Returns an example article used by the UI's
+            "Try Example" buttons.
+
+        </p>
+
+    </div>
+
+
+    <!-- ================= SECURITY ================= -->
+    <div class="glass p-4">
+
+        <h5>
+            <i class="bi bi-shield-lock-fill me-2"></i>
+            Rate Limiting &amp; Security
+        </h5>
+
+        <p class="text-secondary-custom small mb-0">
+
+            Requests are capped at 1MB.
+            Input is sanitized server-side.
+
+            For production deployments, consider adding an
+            API key requirement and a rate limiter
+            (e.g. Flask-Limiter).
+
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}
+

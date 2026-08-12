@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="csrf-token"
+        content="{{ csrf_token }}"
+    >
+
+    <title>
+        {% block title %}
+         Fake News Detector
+        {% endblock %}
+    </title>
+
+    <meta
+        name="description"
+        content="Ai-Powered Fake News Detection web app using Machine Learning, TF-IDF and Scikit-learn."
+    >
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css"
+    >
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Custom CSS -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+    {% block extra_head %}{% endblock %}
+</head>
+
+<body>
+
+<!-- =========================================================
+     NAVBAR
+========================================================= -->
+
+<nav class="navbar navbar-expand-lg navbar-glass fixed-top py-3">
+
+    <div class="container">
+
+        <!-- BRAND -->
+        <a
+            class="navbar-brand d-flex align-items-center fw-bold"
+            href="{{ url_for('home') }}"
+        >
+            <span class="navbar-brand-logo">
+                <i class="bi bi-shield-check text-white"></i>
+            </span>
+
+            Fake_News_Detector
+
+            <span class="d-none d-sm-inline ms-1 text-secondary-custom fw-normal">
+                AI
+            </span>
+        </a>
+
+
+        <!-- MOBILE MENU -->
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNav"
+            aria-controls="mainNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+            style="border-color: var(--glass-border);"
+        >
+            <i class="bi bi-list text-white fs-3"></i>
+        </button>
+
+
+        <!-- NAVIGATION -->
+        <div
+            class="collapse navbar-collapse"
+            id="mainNav"
+        >
+
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+
+                <!-- HOME -->
+                <li class="nav-item">
+                    <a
+                        class="nav-link nav-link-custom {{ 'active' if page == 'home' else '' }}"
+                        href="{{ url_for('home') }}"
+                    >
+                        Home
+                    </a>
+                </li>
+
+
+                <!-- DETECTOR -->
+                <li class="nav-item">
+                    <a
+                        class="nav-link nav-link-custom {{ 'active' if page == 'detector' else '' }}"
+                        href="{{ url_for('detector_page') }}"
+                    >
+                        Detector
+                    </a>
+                </li>
+
+
+                <!-- ABOUT -->
+                <li class="nav-item">
+                    <a
+                        class="nav-link nav-link-custom {{ 'active' if page == 'about' else '' }}"
+                        href="{{ url_for('about') }}"
+                    >
+                        About
+                    </a>
+                </li>
+
+
+                <!-- MODEL INFO -->
+                <li class="nav-item">
+                    <a
+                        class="nav-link nav-link-custom {{ 'active' if page == 'model' else '' }}"
+                        href="{{ url_for('model_info') }}"
+                    >
+                        Model Info
+                    </a>
+                </li>
+
+
+                <!-- CONTACT -->
+                <li class="nav-item">
+                    <a
+                        class="nav-link nav-link-custom {{ 'active' if page == 'contact' else '' }}"
+                        href="{{ url_for('contact') }}"
+                    >
+                        Contact
+                    </a>
+                </li>
+
+
+                <!-- THEME -->
+                <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+
+                    <button
+                        class="theme-toggle-btn"
+                        type="button"
+                        title="Toggle dark/light mode"
+                        aria-label="Toggle dark/light mode"
+                    >
+                        <i class="bi bi-sun-fill"></i>
+                    </button>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- =========================================================
+     MAIN CONTENT
+========================================================= -->
+
+<main class="page-transition">
+
+    {% block content %}
+    {% endblock %}
+
+</main>
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer class="site-footer">
+
+    <div class="container">
+
+        <div class="row gy-4">
+
+            <!-- ABOUT -->
+            <div class="col-lg-4">
+
+                <h5 class="d-flex align-items-center">
+
+                    <span class="navbar-brand-logo">
+                        <i class="bi bi-shield-check text-white"></i>
+                    </span>
+
+            </div>
+
+
+            <!-- NAVIGATE -->
+            <div class="col-lg-2 col-6">
+
+                <h6>Navigate</h6>
+
+                <ul class="list-unstyled small">
+
+                    <li class="mb-2">
+                        <a
+                            href="{{ url_for('home') }}"
+                            class="text-secondary-custom"
+                        >
+                            Home
+                        </a>
+                    </li>
+
+                    <li class="mb-2">
+                        <a
+                            href="{{ url_for('detector_page') }}"
+                            class="text-secondary-custom"
+                        >
+                            Detector
+                        </a>
+                    </li>
+
+                    <li class="mb-2">
+                        <a
+                            href="{{ url_for('about') }}"
+                            class="text-secondary-custom"
+                        >
+                            About
+                        </a>
+                    </li>
+
+                    <li class="mb-2">
+                        <a
+                            href="{{ url_for('model_info') }}"
+                            class="text-secondary-custom"
+                        >
+                            Model Info
+                        </a>
+                    </li>
+
+                    <li class="mb-2">
+                        <a
+                            href="{{ url_for('contact') }}"
+                            class="text-secondary-custom"
+                        >
+                            Contact
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- RESOURCES -->
+            <div class="col-lg-2 col-6">
+
+                <h6>Resources</h6>
+
+                <ul class="list-unstyled small">
+
+                    <li class="mb-2">
+                        <a
+                            href="{{ url_for('api_docs') }}"
+                            class="text-secondary-custom"
+                        >
+                            API Docs
+                        </a>
+                    </li>
+
+                    <li class="mb-2">
+                        <a
+                            href="{{ url_for('contact') }}"
+                            class="text-secondary-custom"
+                        >
+                            Contact
+                        </a>
+                    </li>
+
+                    <li class="mb-2">
+                        <a
+                            href="https://github.com/Atuljain7717"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="text-secondary-custom"
+                        >
+                            GitHub Repo
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- SOCIAL -->
+            <div class="col-lg-4">
+
+                <h6>Connect With Us</h6>
+
+                <a
+                    href="https://github.com/Atuljain7717"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social-icon"
+                    aria-label="GitHub"
+                >
+                    <i class="bi bi-github"></i>
+                </a>
+
+
+                <a
+                    href="https://twitter.com/AtulMhaiskar"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social-icon"
+                    aria-label="X"
+                >
+                    <i class="bi bi-twitter-x"></i>
+                </a>
+
+
+                <a
+                    href="https://www.linkedin.com/in/AtulMahaiskar/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social-icon"
+                    aria-label="LinkedIn"
+                >
+                    <i class="bi bi-linkedin"></i>
+                </a>
+
+
+                <a
+                    href="mailto:atulmhaiskar7@gmail.com"
+                    class="social-icon"
+                    aria-label="Email"
+                >
+                    <i class="bi bi-envelope-fill"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- Bootstrap JS -->
+<script
+    src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"
+></script>
+
+
+<!-- Custom JS -->
+<script
+    src="{{ url_for('static', filename='js/main.js') }}"
+></script>
+
+
+{% block extra_scripts %}{% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,272 @@
+
+{% extends "base.html" %}
+
+{% block title %}About the Project — TruthLens AI{% endblock %}
+
+{% block content %}
+
+<section class="container" style="padding-top: 120px;">
+
+    <!-- ================= HEADER ================= -->
+    <div class="text-center mb-5">
+
+        <h1 class="hero-title" style="font-size: 2.5rem;">
+            About This Project
+        </h1>
+
+        <p class="text-secondary-custom">
+            An end-to-end machine learning system for detecting fake news articles.
+        </p>
+
+    </div>
+
+
+    <!-- ================= PROBLEM & SOLUTION ================= -->
+    <div class="row g-4 mb-5">
+
+        <!-- PROBLEM -->
+        <div class="col-lg-6">
+
+            <div class="glass p-4 h-100">
+
+                <h5>
+                    <i class="bi bi-bullseye me-2"></i>
+                    The Problem
+                </h5>
+
+                <p class="text-secondary-custom small">
+
+                    Misinformation spreads faster than fact-checkers can respond.
+                    Fabricated or sensationalized headlines exploit emotional language
+                    and misleading framing to manipulate readers, often outperforming
+                    factual reporting in shares and engagement.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- SOLUTION -->
+        <div class="col-lg-6">
+
+            <div class="glass p-4 h-100">
+
+                <h5>
+                    <i class="bi bi-lightbulb me-2"></i>
+                    The Solution
+                </h5>
+
+                <p class="text-secondary-custom small">
+
+                    TruthLens AI applies natural language processing and supervised
+                    machine learning to flag linguistic patterns common in fabricated
+                    news — giving readers an instant, explainable second opinion before
+                    they share an article.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= PIPELINE ================= -->
+    <h3 class="mb-4">
+        The Pipeline
+    </h3>
+
+
+    <div class="row g-4 mb-5">
+
+        {% set steps = [
+
+            (
+                "1",
+                "bi-database-fill",
+                "Dataset",
+                "Labeled Fake/Real news articles are loaded and merged from CSV files."
+            ),
+
+            (
+                "2",
+                "bi-droplet-half",
+                "Cleaning",
+                "Duplicates removed; text lowercased, stripped of punctuation & stopwords, then lemmatized."
+            ),
+
+            (
+                "3",
+                "bi-grid-3x3-gap-fill",
+                "Vectorization",
+                "Cleaned text converted into numeric TF-IDF feature vectors (unigrams + bigrams)."
+            ),
+
+            (
+                "4",
+                "bi-diagram-3-fill",
+                "Model Training",
+                "Passive Aggressive, Logistic Regression & Naive Bayes are trained and tuned via GridSearchCV."
+            ),
+
+            (
+                "5",
+                "bi-trophy-fill",
+                "Model Selection",
+                "The classifier with the highest F1 score on the held-out test set is chosen automatically."
+            ),
+
+            (
+                "6",
+                "bi-rocket-takeoff-fill",
+                "Deployment",
+                "The winning model and vectorizer are saved with Joblib and served through a Flask REST API."
+            )
+
+        ] %}
+
+
+        {% for num, icon, title, desc in steps %}
+
+        <div class="col-md-4">
+
+            <div class="glass glass-hover feature-card">
+
+                <div class="feature-icon">
+
+                    <i class="bi {{ icon }}"></i>
+
+                </div>
+
+                <h6>
+                    {{ num }}. {{ title }}
+                </h6>
+
+                <p class="text-secondary-custom small mb-0">
+                    {{ desc }}
+                </p>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- ================= TECH STACK ================= -->
+    <h3 class="mb-4">
+        Tech Stack
+    </h3>
+
+
+    <div class="glass p-4 mb-5">
+
+        <div class="row text-center g-4">
+
+
+            <!-- PYTHON -->
+            <div class="col-3 col-md-2">
+
+                <i class="bi bi-filetype-py fs-2"></i>
+
+                <p class="small mt-2 mb-0">
+                    Python
+                </p>
+
+            </div>
+
+
+            <!-- FLASK -->
+            <div class="col-3 col-md-2">
+
+                <i class="bi bi-flask fs-2"></i>
+
+                <p class="small mt-2 mb-0">
+                    Flask
+                </p>
+
+            </div>
+
+
+            <!-- SCIKIT-LEARN -->
+            <div class="col-3 col-md-2">
+
+                <i class="bi bi-diagram-3 fs-2"></i>
+
+                <p class="small mt-2 mb-0">
+                    Scikit-learn
+                </p>
+
+            </div>
+
+
+            <!-- BOOTSTRAP -->
+            <div class="col-3 col-md-2">
+
+                <i class="bi bi-bootstrap-fill fs-2"></i>
+
+                <p class="small mt-2 mb-0">
+                    Bootstrap 5
+                </p>
+
+            </div>
+
+
+            <!-- HTML -->
+            <div class="col-3 col-md-2">
+
+                <i class="bi bi-filetype-html fs-2"></i>
+
+                <p class="small mt-2 mb-0">
+                    HTML5
+                </p>
+
+            </div>
+
+
+            <!-- JAVASCRIPT -->
+            <div class="col-3 col-md-2">
+
+                <i class="bi bi-filetype-js fs-2"></i>
+
+                <p class="small mt-2 mb-0">
+                    JavaScript
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= DISCLAIMER ================= -->
+    <div class="glass p-4 text-center mb-5">
+
+        <h5 class="mb-2">
+
+            <i class="bi bi-exclamation-diamond-fill me-2"></i>
+
+            Disclaimer
+
+        </h5>
+
+        <p class="text-secondary-custom small mb-0">
+
+            This tool is built for educational and research purposes.
+            It is not a replacement for professional fact-checking
+            organizations and should be used as one signal among many
+            when evaluating the credibility of an article.
+
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

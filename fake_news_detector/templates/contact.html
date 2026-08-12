@@ -1,0 +1,264 @@
+
+{% extends "base.html" %}
+
+{% block title %}Contact — TruthLens AI{% endblock %}
+
+{% block content %}
+
+<section class="container" style="padding-top: 120px;">
+
+    <!-- ================= PAGE HEADER ================= -->
+    <div class="text-center mb-5">
+
+        <h1 class="hero-title" style="font-size: 2.5rem;">
+            Get In Touch
+        </h1>
+
+        <p class="text-secondary-custom">
+            Questions, feedback, or collaboration ideas?
+            We'd love to hear from you.
+        </p>
+
+    </div>
+
+
+    <div class="row g-4 justify-content-center">
+
+        <!-- ================= CONTACT FORM ================= -->
+        <div class="col-lg-7">
+
+            <div class="glass p-4 p-md-5">
+
+                <form action="{{ url_for('contact') }}" method="POST">
+
+                    <!-- CSRF TOKEN -->
+                    <input
+                        type="hidden"
+                        name="csrf_token"
+                        value="{{ csrf_token }}"
+                    >
+
+
+                    <!-- FULL NAME -->
+                    <div class="mb-3">
+
+                        <label
+                            for="ContactName"
+                            class="form-label">
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="ContactName"
+                            name="name"
+                            autocomplete="name"
+                            required
+                            style="background: rgba(255,255,255,0.06); color: var(--text-primary); border: 1px solid var(--glass-border);"
+                        >
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+                    <div class="mb-3">
+
+                        <label
+                            for="contactEmail"
+                            class="form-label">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            class="form-control"
+                            id="contactEmail"
+                            name="email"
+                            autocomplete="email"
+                            required
+                            style="background: rgba(255,255,255,0.06); color: var(--text-primary); border: 1px solid var(--glass-border);"
+                        >
+
+                    </div>
+
+
+                    <!-- SUBJECT -->
+                    <div class="mb-3">
+
+                        <label
+                            for="contactSubject"
+                            class="form-label">
+                            Subject
+                        </label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="contactSubject"
+                            name="subject"
+                            required
+                            style="background: rgba(255,255,255,0.06); color: var(--text-primary); border: 1px solid var(--glass-border);"
+                        >
+
+                    </div>
+
+
+                    <!-- MESSAGE -->
+                    <div class="mb-3">
+
+                        <label
+                            for="contactMessage"
+                            class="form-label">
+                            Message
+                        </label>
+
+                        <textarea
+                            class="form-control"
+                            id="contactMessage"
+                            name="message"
+                            rows="5"
+                            minlength="10"
+                            required
+                            style="background: rgba(255,255,255,0.06); color: var(--text-primary); border: 1px solid var(--glass-border);"
+                        ></textarea>
+
+                    </div>
+
+
+                    <!-- SUBMIT -->
+                    <button
+                        type="submit"
+                        class="btn-gradient w-100">
+
+                        <i class="bi bi-send-fill me-2"></i>
+                        Send Message
+
+                    </button>
+
+
+                    <!-- SUCCESS MESSAGE -->
+                    {% if success %}
+
+                    <div
+                        class="alert alert-success mt-3"
+                        role="alert">
+
+                        {{ success }}
+
+                    </div>
+
+                    {% endif %}
+
+
+                    <!-- ERROR MESSAGE -->
+                    {% if error %}
+
+                    <div
+                        class="alert alert-danger mt-3"
+                        role="alert">
+
+                        {{ error }}
+
+                    </div>
+
+                    {% endif %}
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= CONTACT INFORMATION ================= -->
+        <div class="col-lg-4">
+
+
+            <!-- EMAIL -->
+            <div class="glass p-4 mb-3">
+
+                <h6>
+                    <i class="bi bi-envelope-fill me-2"></i>
+                    Email
+                </h6>
+
+                <p class="text-secondary-custom small mb-0">
+                    atulmhaiskar1998@gmail.com
+                </p>
+
+            </div>
+
+
+            <!-- OPEN SOURCE -->
+            <div class="glass p-4 mb-3">
+
+                <h6>
+                    <i class="bi bi-github me-2"></i>
+                    Open Source
+                </h6>
+
+                <p class="text-secondary-custom small mb-0">
+                    This project is open source — explore the code,
+                    raise issues, or contribute on GitHub.
+                </p>
+
+            </div>
+
+
+            <!-- SOCIAL LINKS -->
+            <div class="glass p-4">
+
+                <h6>
+                    <i class="bi bi-share-fill me-2"></i>
+                    Follow Us
+                </h6>
+
+
+                <!-- GITHUB -->
+                <a
+                    href="https://github.com/Atuljain7717"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social-icon"
+                    aria-label="GitHub">
+
+                    <i class="bi bi-github"></i>
+
+                </a>
+
+
+                <!-- X / TWITTER -->
+                <a
+                    href="https://twitter.com/AtulMhaiskar"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social-icon"
+                    aria-label="X / Twitter">
+
+                    <i class="bi bi-twitter-x"></i>
+
+                </a>
+
+
+                <!-- LINKEDIN -->
+                <a
+                    href="https://www.linkedin.com/in/AtulMahaiskar/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social-icon"
+                    aria-label="LinkedIn">
+
+                    <i class="bi bi-linkedin"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

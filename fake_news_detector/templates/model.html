@@ -1,0 +1,310 @@
+
+{% extends "base.html" %}
+
+{% block title %}Model Information — Fake News Detector{% endblock %}
+
+{% block content %}
+
+<section class="container" style="padding-top: 120px;">
+
+    <!-- ================= HEADER ================= -->
+    <div class="text-center mb-5">
+
+        <h1 class="hero-title" style="font-size: 2.5rem;">
+            Model Information
+        </h1>
+
+        <p class="text-secondary-custom">
+            Transparency into how the AI model was trained and evaluated.
+        </p>
+
+    </div>
+
+
+    <!-- ================= MODEL METRICS ================= -->
+
+    {% if metrics %}
+
+    <div class="glass p-4 mb-5 text-center">
+
+        <span class="badge-model">
+            Best Model: {{ metrics.best_model }}
+        </span>
+
+        <p class="text-secondary-custom small mt-3 mb-0">
+
+            Trained on {{ metrics.training_rows }} articles
+            &middot;
+            Last trained: {{ metrics.trained_at }}
+            &middot;
+            Training time: {{ metrics.training_seconds }}s
+
+        </p>
+
+    </div>
+
+
+    <!-- ================= MODEL RESULTS ================= -->
+
+    <div class="row g-4 mb-5">
+
+        {% for r in metrics.results %}
+
+        <div class="col-md-4">
+
+            <div
+                class="glass glass-hover p-4 h-100
+                {% if r.model == metrics.best_model %}
+                border border-success
+                {% endif %}"
+            >
+
+                <h5 class="mb-3">
+
+                    {{ r.model }}
+
+                    {% if r.model == metrics.best_model %}
+
+                    <i
+                        class="bi bi-trophy-fill text-warning"
+                        title="Best performing model"
+                    ></i>
+
+                    {% endif %}
+
+                </h5>
+
+
+                <!-- METRICS GRID -->
+
+                <div class="row text-center g-3">
+
+
+                    <!-- ACCURACY -->
+                    <div class="col-6">
+
+                        <div class="metric-stat">
+                            {{ r.accuracy }}%
+                        </div>
+
+                        <p class="small text-secondary-custom mb-0">
+                            Accuracy
+                        </p>
+
+                    </div>
+
+
+                    <!-- PRECISION -->
+                    <div class="col-6">
+
+                        <div class="metric-stat">
+                            {{ r.precision }}%
+                        </div>
+
+                        <p class="small text-secondary-custom mb-0">
+                            Precision
+                        </p>
+
+                    </div>
+
+
+                    <!-- RECALL -->
+                    <div class="col-6">
+
+                        <div class="metric-stat">
+                            {{ r.recall }}%
+                        </div>
+
+                        <p class="small text-secondary-custom mb-0">
+                            Recall
+                        </p>
+
+                    </div>
+
+
+                    <!-- F1 SCORE -->
+                    <div class="col-6">
+
+                        <div class="metric-stat">
+                            {{ r.f1 }}%
+                        </div>
+
+                        <p class="small text-secondary-custom mb-0">
+                            F1 Score
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <hr style="border-color: var(--glass-border);">
+
+
+                <!-- CONFUSION MATRIX -->
+
+                <p class="small text-secondary-custom mb-1">
+                    Confusion Matrix
+                    [ [TN, FP], [FN, TP] ]:
+                </p>
+
+                <code class="small">
+                    {{ r.confusion_matrix }}
+                </code>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    {% else %}
+
+    <!-- ================= NO METRICS ================= -->
+
+    <div class="glass p-5 text-center mb-5">
+
+        <i
+            class="bi bi-exclamation-triangle fs-1 text-warning mb-3 d-block"
+        ></i>
+
+        <h5>
+            No metrics found yet
+        </h5>
+
+        <p class="text-secondary-custom">
+
+            Run
+            <code>python train.py</code>
+            to train the model and generate a metrics report.
+
+        </p>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- ================= ALGORITHM DETAILS ================= -->
+
+    <h3 class="mb-4">
+        Algorithm Details
+    </h3>
+
+
+    <div class="row g-4 mb-5">
+
+
+        <!-- PASSIVE AGGRESSIVE -->
+
+        <div class="col-md-4">
+
+            <div class="glass p-4 h-100">
+
+                <h6>
+
+                    <i class="bi bi-lightning-charge-fill me-2"></i>
+
+                    Passive Aggressive
+
+                </h6>
+
+                <p class="text-secondary-custom small mb-0">
+
+                    An online learning algorithm that aggressively updates
+                    its weights on misclassified examples while remaining
+                    passive on correct ones — well suited to high-dimensional
+                    sparse text data like TF-IDF vectors.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- LOGISTIC REGRESSION -->
+
+        <div class="col-md-4">
+
+            <div class="glass p-4 h-100">
+
+                <h6>
+
+                    <i class="bi bi-graph-up me-2"></i>
+
+                    Logistic Regression
+
+                </h6>
+
+                <p class="text-secondary-custom small mb-0">
+
+                    A linear probabilistic classifier that models the log-odds
+                    of an article being real vs. fake, offering interpretable
+                    coefficients per word feature.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- NAIVE BAYES -->
+
+        <div class="col-md-4">
+
+            <div class="glass p-4 h-100">
+
+                <h6>
+
+                    <i class="bi bi-percent me-2"></i>
+
+                    Naive Bayes
+
+                </h6>
+
+                <p class="text-secondary-custom small mb-0">
+
+                    A probabilistic classifier based on Bayes' theorem with
+                    a strong (naive) independence assumption between word
+                    features — fast and effective as a baseline.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= FEATURE ENGINEERING ================= -->
+
+    <div class="glass p-4 text-center">
+
+        <h5 class="mb-2">
+
+            <i class="bi bi-gear-fill me-2"></i>
+
+            Feature Engineering
+
+        </h5>
+
+        <p class="text-secondary-custom small mb-0">
+
+            TF-IDF vectorization with unigrams + bigrams,
+            max 10,000 features, min document frequency of 2,
+            max document frequency of 90%, and sublinear
+            term-frequency scaling.
+
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}
